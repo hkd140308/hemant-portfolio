@@ -1,3 +1,4 @@
+import { Copy, Gmail } from './Mail';
 import { Demo, Shot, Tune } from './Demos';
 import GitHub from './GitHub';
 import Journey from './Journey';
@@ -51,7 +52,8 @@ export default function Page() {
       <section id="contact"><div className="contact">
         <Title t="Come and say hello" />
         <Say t="I’m open to internships, collaborations and good conversations about technology and quant research." />
-        <div className="row"><a className="btn" href={`mailto:${links.email}`}>Email me</a><a className="btn quiet" href={links.github} target="_blank" rel="noopener">GitHub</a><a className="btn quiet" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></div>
+        <Copy />
+        <div className="row"><a className="btn" href={`mailto:${links.email}`}>Email me</a><Gmail /><a className="btn quiet" href={links.github} target="_blank" rel="noopener">GitHub</a><a className="btn quiet" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></div>
       </div></section>
     </main>
   </>;

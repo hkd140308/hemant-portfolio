@@ -51,7 +51,8 @@ function track(p: [number, number][], f: number) {
 export async function createWorld(canvas: HTMLCanvasElement, progress: (p: number) => void) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
   const small = innerWidth < 800 || matchMedia('(pointer:coarse)').matches;
-  const sharp = [1.5, 1.3, 1.15, 1].map(q => Math.min(devicePixelRatio, small ? q * 0.95 : q)); let ratio = sharp[0], tier = 0;
+  /* phone screens are held close and packed with pixels, so they need a finer picture than a laptop to look sharp */
+  const sharp = (small ? [2.25, 2, 1.75, 1.5] : [1.5, 1.3, 1.15, 1]).map(q => Math.min(devicePixelRatio, q)); let ratio = sharp[0], tier = 0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const fixed = new Set<THREE.Object3D>(), rest = <T extends THREE.Object3D>(o: T) => { fixed.add(o); return o; };
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, 0.3, 1200);
@@ -163,11 +164,11 @@ export async function createWorld(canvas: HTMLCanvasElement, progress: (p: numbe
   const openAt = (q: number) => (state.reduced ? (q >= 0.5 ? 1 : 0) : smooth(0.27, 0.62, q));
   let mirrorOn = true, s = state.section, u = stopU[0], spin = 0, speed = 0, sm = 0, mxs = 0, mys = 0, az = stops[0].sun[0], el = stops[0].sun[1], mile = 0.7, first = true, last = performance.now(), t0 = last, running = true, halved = false, odd = false;
   /* quality steps, gentlest first; a fast screen would rather run at an even 60 than give up more than sharpness */
-  let goal = 16.7; const floorR = Math.min(devicePixelRatio, 1), lower = () => {
+  let goal = 16.7; const floorR = Math.min(devicePixelRatio, 1), lower = (slow = true): boolean => {
     if (goal < 12 && tier >= 2) return false;
-    if (tier < sharp.length - 1) { ratio = sharp[++tier]; if (ratio >= sharp[tier - 1] - 1e-3) return lower(); } else if (ao?.enabled) { ao.enabled = false; return true; } else if (mirrorOn && glass) { mirrorOn = false; return true; } else if (ratio > floorR * 0.72) ratio = Math.max(floorR * 0.7, ratio - 0.15); else return false;
+    if (tier < sharp.length - 1) { ratio = sharp[++tier]; if (ratio >= sharp[tier - 1] - 1e-3) return lower(slow); } else if (ao?.enabled) { ao.enabled = false; return true; } else if (mirrorOn && glass) { mirrorOn = false; return true; } else if (ratio > (small && !slow ? Math.min(devicePixelRatio, 1.3) : floorR * 0.72)) ratio = Math.max(floorR * 0.7, ratio - 0.15); else return false;
     size(); return true; };
-  const best0 = () => { tier = 0; ratio = sharp[0]; if (ao) ao.enabled = true; mirrorOn = true; size(); }, gov = governor(() => lower(), () => { halved = true; goal = 16.7; best0(); }, best0);
+  const best0 = () => { tier = 0; ratio = sharp[0]; if (ao) ao.enabled = true; mirrorOn = true; size(); }, gov = governor(slow => lower(slow), () => { halved = true; goal = 16.7; best0(); }, best0);
   const cam = V(0, 0, 0), look = V(0, 0, 0), cc = V(0, 0, 0), cl = V(0, 0, 0), sunD = V(0, 0, 0), moonD = V(0, 0, 0), m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), e0 = new THREE.Euler(), one = V(1, 1, 1), P = V(0, 0, 0), T = V(0, 0, 0), cp = V(0, 0, 0);
   const targetU = (i: number, f: number) => (legs[i] ? uAt(track(legs[i], f)) : lerp(stopU[i], stopU[i + 1], smooth(0.06, 0.9, f)));
   const home = V(0, 0, 0), relA = V(0, 0, 0), relB = V(0, 0, 0), pv = V(0, 0, 0);
@@ -246,7 +247,8 @@ export async function createWorld(canvas: HTMLCanvasElement, progress: (p: numbe
   { /* time a few real frames before the curtain rises and start at a level this device can hold */
     const beat = await refresh(), gl = renderer.getContext(), px = new Uint8Array(4), cost = () => { const a = performance.now(); for (let k = 0; k < 3; k++) { if (mirrorOn && glass && uniforms.uNight.value > 0.1) glass.render(renderer, camera); composer.render(0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return (performance.now() - a) / 3; };
     goal = Math.min(16.7, beat); const stop = () => { removeEventListener('resize', size); composer.dispose(); renderer.dispose(); renderer.forceContextLoss(); throw new Error('This device draws 3D too slowly'); };
-    if (cost() > 700) stop(); for (let k = 0; k < 9 && cost() > goal * 0.72; k++) if (!lower()) { if (goal > 12) break; halved = true; goal = 16.7; best0(); }
+    if (cost() > 700) stop(); cost(); /* the first frames are always slow, so they do not count */
+    let ms = Math.min(cost(), cost()); for (let k = 0; k < 9 && ms > goal * 0.72; k++, cost(), ms = cost()) if (!lower(ms > 28)) { if (goal > 12) break; halved = true; goal = 16.7; best0(); }
     if (cost() > 75) stop(); gov.goal(beat > 20 ? beat : goal); }
   last = performance.now(); progress(1); void sm;
   renderer.setAnimationLoop(now => { if (!running) return; if (halved && (odd = !odd)) return; frame(now); });

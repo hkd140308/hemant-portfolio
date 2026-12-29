@@ -21,13 +21,13 @@ export const refresh = () => new Promise<number>(done => {
 });
 /* Holds a steady frame rate: lowers sharpness a little at a time, and never bounces back and forth.
    A fast screen that still cannot be kept up with settles on an even half rate, which looks smoother than an uneven one. */
-export function governor(down: () => boolean, half: () => void, restore: () => void) {
+export function governor(down: (slow: boolean) => boolean, half: () => void, restore: () => void) {
   let goal = 16.7, bad = 0, n = 0, sum = 0, first = 0, steps = 0;
   return { goal(ms: number) { goal = ms; n = sum = bad = 0; }, reset() { n = sum = 0; }, add(ms: number) {
     if (ms > 200) { n = sum = 0; return; } sum += ms; if (++n < 45) return; const mean = sum / n; n = sum = 0;
     if (mean < goal * 1.2) { bad = steps = 0; return; } if (++bad < 2) return; bad = 0;
     /* two steps down and no faster: the browser or battery saver is setting the pace, so give the sharpness back */
     if (!steps) first = mean; else if (steps === 2 && mean > first * 0.93) { restore(); goal = mean; steps = 0; return; }
-    steps++; if (!down() && goal < 12) { half(); goal *= 2; }
+    steps++; if (!down(mean > 28) && goal < 12) { half(); goal *= 2; }
   } };
 }
