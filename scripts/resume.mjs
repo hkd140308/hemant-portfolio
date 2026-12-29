@@ -1,0 +1,4 @@
+// Prints /quick to public/Hemant-Kumar-Resume.pdf. Start the site first, then: npm run resume
+import { execFileSync } from 'node:child_process'; import { mkdtempSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url';
+const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', out = fileURLToPath(new URL('../public/Hemant-Kumar-Resume.pdf', import.meta.url));
+execFileSync(chrome, ['--headless=new', '--disable-gpu', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'cv-'))}`, '--no-first-run', '--no-pdf-header-footer', '--virtual-time-budget=4000', `--print-to-pdf=${out}`, process.argv[2] || 'http://localhost:4200/quick'], { stdio: 'ignore', timeout: 40000 }); console.log('Saved', out);

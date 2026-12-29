@@ -1,0 +1,93 @@
+{
+ "user": "hkd140308",
+ "asOf": "2026-12-29",
+ "repos": [
+  {
+   "name": "hydra",
+   "language": "TypeScript",
+   "commits": 27,
+   "pushed": "2026-12-01",
+   "url": "https://github.com/hkd140308/hydra",
+   "languages": {
+    "TypeScript": 483825,
+    "CSS": 12338,
+    "JavaScript": 2252
+   }
+  },
+  {
+   "name": "diwali-home-work",
+   "language": null,
+   "commits": 2,
+   "pushed": "2026-11-18",
+   "url": "https://github.com/hkd140308/diwali-home-work",
+   "languages": {}
+  },
+  {
+   "name": "hemant-portfolio",
+   "language": "HTML",
+   "commits": 2,
+   "pushed": "2026-11-12",
+   "url": "https://github.com/hkd140308/hemant-portfolio",
+   "languages": {
+    "HTML": 260999
+   }
+  },
+  {
+   "name": "mini-google",
+   "language": "JavaScript",
+   "commits": 2,
+   "pushed": "2026-11-17",
+   "url": "https://github.com/hkd140308/mini-google",
+   "languages": {
+    "JavaScript": 88626,
+    "CSS": 38674,
+    "HTML": 16831
+   }
+  },
+  {
+   "name": "Hemant-Kumar-",
+   "language": "HTML",
+   "commits": 1,
+   "pushed": "2026-10-29",
+   "url": "https://github.com/hkd140308/Hemant-Kumar-",
+   "languages": {
+    "HTML": 47570
+   }
+  },
+  {
+   "name": "Jaipur-Journals",
+   "language": "JavaScript",
+   "commits": 1,
+   "pushed": "2026-11-06",
+   "url": "https://github.com/hkd140308/Jaipur-Journals",
+   "languages": {
+    "JavaScript": 99734,
+    "CSS": 37615,
+    "HTML": 4394
+   }
+  },
+  {
+   "name": "llm-pipeline-explorer",
+   "language": "JavaScript",
+   "commits": 1,
+   "pushed": "2026-11-19",
+   "url": "https://github.com/hkd140308/llm-pipeline-explorer",
+   "languages": {
+    "JavaScript": 145992,
+    "CSS": 41739,
+    "HTML": 34783
+   }
+  }
+ ],
+ "days": {
+  "2026-11-18": 2,
+  "2026-10-29": 1,
+  "2026-11-12": 2,
+  "2026-12-01": 1,
+  "2026-11-28": 20,
+  "2026-11-27": 6,
+  "2026-11-06": 1,
+  "2026-11-19": 1,
+  "2026-11-17": 2
+ }
+}

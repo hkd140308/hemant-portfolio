@@ -1,35 +1,48 @@
-# Hemant Kumar — Portfolio
+# Hemant Kumar: portfolio
 
 **Live site: [hemant-portfolio-iota.vercel.app](https://hemant-portfolio-iota.vercel.app)**
 
-Personal portfolio of **Hemant Kumar**: first-year B.Tech student in Computer Science & AI at Newton School of Technology (class of 2030) and an approved **WorldQuant BRAIN Research Consultant**.
+An interactive 3D portfolio. Scroll to follow a vintage royal car through a Pink City gate, along a bazaar and past an observatory where each instrument is a project, then up above the clouds.
 
-## Highlights
+## What's inside
 
-- **3D background, built with CSS:** neon horizon with a setting sun, wireframe mountains, a perspective grid floor, a rotating data globe around the portrait, a DNA helix, a torus, glass cubes, warp particles and parallax depth
-- **Original background music:** 7 tracks synthesised live in the browser with the Web Audio API (no audio files), with a player and an intro screen that asks before playing sound
-- **Music-reactive visuals:** the sun, horizon, globe and floor pulse with the beat
-- **Interactions:** 3D card tilt, cursor spotlight, flip-in headline and scroll-linked depth
-- **Accessible:** respects `prefers-reduced-motion`, works by keyboard, labelled for screen readers, and responsive down to phone width
-- **Zero dependencies:** a single `index.html` (HTML, CSS and vanilla JavaScript) with the portrait embedded
-
-## Sections
-
-About · Projects ([Jaipur Journal](https://jaipur-journals.vercel.app/#/category/heritage)) · Skills · Achievements · Certifications · Interests · Contact
+- **An opening you drive**: scroll and the car rolls up, the painted gates swing open and marigold petals fall as you pass through
+- **One continuous 3D world**, modelled in code with Three.js
+- **A living city**: a market with stalls and shoppers, char bagh gardens, fountains, and pigeons that scatter as you drive up
+- **Three surprises**: an elephant crosses the road, Hydra's rings swing out for you to drive through, and a balloon lifts the car over the city
+- **A 30-second version** at `/quick`, which also prints the résumé (`npm run resume`)
+- **A lamp for every commit**: real public GitHub data, refreshed with `npm run github`
+- **Buildings that assemble themselves** as you arrive, and a rain-washed street that reflects the lights at night
+- **Day and night**: the sun sets, the moon and stars come out and the windows light up. Your choice is remembered
+- **Working demos** for Baton, LLM Pipeline Explorer and Mini Google that move the 3D instruments
+- **A sundial journey**, where picking a moment moves the sun
+- **An original score**, “Gates of the Pink City”, with sitar, bansuri, santoor and tabla. The day and night versions blend as the sky changes. Seven more original tracks follow it. Sound stays off until you turn it on
+- **Accessibility**: keyboard navigation, reduced-motion support and a still version when 3D isn't available
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder:
-
 ```bash
-python3 -m http.server 4173
+npm install
+npm run dev
 ```
 
-## Deploy
+Then open http://localhost:4200.
 
-It's a static site, so you can import this repository into [Vercel](https://vercel.com/new) with no build settings. Every push to `main` redeploys automatically.
+## Where things are
+
+- `app/content.ts`: the facts and project details
+- `app/`: the page, demos and styles
+- `world/`: the 3D scene, car, sky and music
+- `legacy/index.html`: the previous single-file site
+- `design-concepts/`: the three early design prototypes
+
+Built with Next.js, React, TypeScript and Three.js, with AI assistance.
 
 ## Links
 
 - GitHub: [hkd140308](https://github.com/hkd140308)
 - LinkedIn: [hemant-kumar-16a868350](https://www.linkedin.com/in/hemant-kumar-16a868350)
+
+## Credits
+
+The garden trees, flowers, shrubs and grass come from the [Stylized Nature MegaKit](https://quaternius.com/packs/stylizednaturemegakit.html) by Quaternius (CC0). `scripts/nature.mjs` packs them for the web.
